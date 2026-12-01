@@ -37,6 +37,15 @@ Open `index.html` in a browser to see it. It can be hosted anywhere: Netlify, Ve
 
 Every "See If My Town Is Available" / "Check my town" link opens the pop-up (any link with `data-open-form`).
 
+**Plans:** the "Ask about Growth" button has `data-plan="growth"`. The form then shows the Growth plan everywhere: header, budget step (£500/month, Facebook + Google), split offer (£250 + £250, then £500/month), the lead data (`plan`, `monthly_fee`) and the thank-you page. Every other button opens the £300 Local Roofing Brand System plan (split £150 + £150). Plan details live in `PLANS` at the top of `js/form.js`.
+
+## Offer details on the page (confirm before launch)
+
+- Top bar + pricing note: "We only onboard 4 new roofing companies a month". Change the number if real capacity is different.
+- Growth plan £500/month (Meta + Google Ads, up to 2 towns, monthly results call): only keep it if it will be delivered.
+- Bonuses and values: Dead Lead Revival (£297), Storm & Leak Season Ad Pack (£150), Google Business Profile Tune-up (£150), total £597. Keep the values only if each is also sold on its own at that price.
+- "Winter leak season" wording (top bar, final section): seasonal, change it from March.
+
 ## Contact details used on the site
 
 Growzi Tech Ltd · Company no. 17608681 · Office 2453, 85 Dunstall Hill, Wolverhampton, WV6 0SR · uk@growzitech.com · WhatsApp +44 7445 174517
