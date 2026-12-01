@@ -6,6 +6,7 @@
   var values = {
     first: name.split(/\s+/)[0],
     company: b.company || 'your company',
+    plan: b.plan ? b.plan + ' (£' + b.monthly_fee + '/month)' : 'Local Roofing Brand System (£300/month)',
     when: b.when || 'your booked time',
     mobile: b.mobile || 'the number you gave us',
     whatsapp: b.whatsapp || 'your WhatsApp'

@@ -15,9 +15,19 @@ var THANK_YOU_URL = 'thank-you.html';
   var history = [];
   var order = { name: 1, spend: 2, budget: 3, split: 3, contact: 4, time: 5 };
   var current = 'name';
+  var PLANS = {
+    standard: { name: 'Local Roofing Brand System', fee: 300, half: 150, adlabel: 'Ad spend, paid directly to Facebook from your own account', adamount: '£20–£30/day', feelabel: 'Growzi Tech management' },
+    growth: { name: 'Growth', fee: 500, half: 250, adlabel: 'Ad spend on Facebook (£20–£30/day) and Google, paid from your own accounts', adamount: 'Agreed on your call', feelabel: 'Growzi Tech management, Facebook + Google, up to 2 towns' }
+  };
+  var plan = PLANS.standard;
+  function setPlan(key) {
+    plan = PLANS[key] || PLANS.standard;
+    var map = { 'data-plan-name': plan.name, 'data-plan-fee': plan.fee, 'data-plan-half': plan.half, 'data-plan-adlabel': plan.adlabel, 'data-plan-adamount': plan.adamount, 'data-plan-feelabel': plan.feelabel };
+    Object.keys(map).forEach(function (attr) { modal.querySelectorAll('[' + attr + ']').forEach(function (el) { el.textContent = map[attr]; }); });
+  }
 
   // ---------- open / close ----------
-  function open(e) { if (e) e.preventDefault(); modal.hidden = false; document.body.style.overflow = 'hidden'; show('name', true); var f = modal.querySelector('input[name=name]'); if (f) f.focus(); }
+  function open(e) { if (e) e.preventDefault(); setPlan(e && e.currentTarget && e.currentTarget.getAttribute('data-plan')); modal.hidden = false; document.body.style.overflow = 'hidden'; show('name', true); var f = modal.querySelector('input[name=name]'); if (f) f.focus(); }
   function close() { modal.hidden = true; document.body.style.overflow = ''; }
   document.querySelectorAll('[data-open-form]').forEach(function (a) { a.addEventListener('click', open); });
   modal.querySelectorAll('[data-close-form]').forEach(function (b) { b.addEventListener('click', close); });
@@ -145,6 +155,7 @@ var THANK_YOU_URL = 'thank-you.html';
     var wd = DAYS[(cal.firstDow + data.date - 1) % 7];
     var lead = {
       name: val('name'), company: val('company'), mobile: val('mobile'), whatsapp: val('whatsapp'), website: val('website'),
+      plan: plan.name, monthly_fee: plan.fee,
       lead_spend: data.spend, budget_ok: data.budget, split_payment: data.split || 'n/a',
       call_date: cal.y + '-' + String(cal.m).padStart(2, '0') + '-' + String(data.date).padStart(2, '0'),
       call_time_uk: data.time,
