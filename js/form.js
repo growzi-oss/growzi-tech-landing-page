@@ -4,7 +4,7 @@
 */
 
 var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxjw6eReaBILmiGsW9L4_AeVSKgRueRF59SlL35VNEc8SFi4YRlsM3PC5XHxuAeYLBPwA/exec';
-var THANK_YOU_URL = 'roofing-roofing-thank-you.html';
+var THANK_YOU_URL = 'roofing12.html';
 (function () {
   var modal = document.getElementById('check-town');
   if (!modal) return;
