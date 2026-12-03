@@ -1,0 +1,1325 @@
+/* =========================================================
+   GROWZI TECH — RESPONSIVE STYLES
+   File: css/responsive.css
+   Purpose: Mobile + tablet layout overrides.
+   Keeps the existing desktop design and all form functionality.
+   ========================================================= */
+
+/* ---------- Global safety ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body, input, select, button, textarea {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+img, svg, video, iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+h1, h2, h3, p {
+  overflow-wrap: anywhere;
+}
+
+section, header, footer, nav, main, div {
+  min-width: 0;
+}
+
+:target {
+  scroll-margin-top: 18px;
+}
+
+/* ---------- Top announcement bar ---------- */
+body > div > a[data-open-form] > div {
+  padding-left: clamp(14px, 3vw, 24px) !important;
+  padding-right: clamp(14px, 3vw, 24px) !important;
+}
+
+/* ---------- Header and navigation ---------- */
+.gz-hero header {
+  width: 100%;
+}
+
+.gz-hero header nav {
+  justify-content: flex-end;
+}
+
+.gz-hero header nav a {
+  white-space: nowrap;
+}
+
+.gz-hero header > a {
+  flex: 0 0 auto;
+}
+
+/* ---------- Hero section ---------- */
+.gz-hero > div[style*="position: relative"] > section {
+  width: 100%;
+}
+
+.gz-hero h1 {
+  max-width: 760px;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+.gz-hero section a {
+  max-width: 100%;
+}
+
+.gz-hero section > div {
+  min-width: 0;
+}
+
+.gz-hero section > div[style*="width: 330px"] {
+  width: min(330px, 100%) !important;
+}
+
+.gz-hero section > div[style*="width: 330px"] > div {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gz-hero section > div[style*="font-family: 'Caveat'"] {
+  max-width: 100%;
+  text-align: center;
+}
+
+/* ---------- Flexible content blocks ---------- */
+section[style*="padding: 88px 24px"],
+section[style*="padding: 88px 24px;"],
+section[style*="padding: 72px 24px"],
+section[style*="padding: 64px 24px"],
+section[style*="padding: 40px 24px"] {
+  padding-left: clamp(16px, 4vw, 24px) !important;
+  padding-right: clamp(16px, 4vw, 24px) !important;
+}
+
+section [style*="display: grid"] {
+  min-width: 0;
+}
+
+section [style*="grid-template-columns"] {
+  min-width: 0;
+}
+
+/* Prevent long content from forcing columns wider than the viewport */
+section [style*="flex: 1"],
+section [style*="flex: 999"],
+section [style*="flex: 0 1"] {
+  min-width: 0;
+}
+
+/* ---------- Comparison table ---------- */
+.gz-cmp > div > div[style*="overflow-x: auto"] {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.gz-cmp > div > div[style*="overflow-x: auto"] > div {
+  width: max-content;
+  max-width: none;
+}
+
+/* ---------- FAQ ---------- */
+.gz-faq {
+  width: 100%;
+}
+
+.gz-faq summary {
+  min-height: 64px;
+}
+
+.gz-faq summary > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Pricing and form CTA sections ---------- */
+#pricing a[data-open-form],
+#form a[data-open-form],
+.gz-hero a[data-open-form] {
+  max-width: 100%;
+}
+
+#form > div > div {
+  min-width: 0;
+}
+
+#form a[data-open-form] {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Footer ---------- */
+footer nav {
+  min-width: 0;
+}
+
+footer nav > div {
+  min-width: 120px;
+}
+
+footer a, footer span {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Floating WhatsApp action ---------- */
+body > div > a[aria-label="Chat with us on WhatsApp"] {
+  width: 56px;
+  height: 56px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* =========================================================
+   TOWN CHECK MODAL — all steps, fields, calendar and controls
+   ========================================================= */
+.gzm {
+  padding: 12px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.gzm-dialog {
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  max-height: calc(100vh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gzm-head,
+.gzm-body {
+  min-width: 0;
+}
+
+.gzm-body {
+  width: 100%;
+}
+
+.gzm-field,
+.gzm-field input {
+  width: 100%;
+  min-width: 0;
+}
+
+.gzm-field input,
+.gzm-primary,
+.gzm-opt,
+.gzm-slot {
+  min-height: 48px;
+}
+
+.gzm-primary,
+.gzm-opt,
+.gzm-back,
+.gzm-x,
+.gzm-day,
+.gzm-slot {
+  touch-action: manipulation;
+}
+
+.gzm-price,
+.gzm-price div,
+.gzm-split,
+.gzm-split > div {
+  min-width: 0;
+}
+
+.gzm-price div {
+  align-items: flex-start;
+}
+
+.gzm-price div span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gzm-price strong {
+  flex: 0 0 auto;
+}
+
+.gzm-cal {
+  width: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 6px);
+}
+
+.gzm-day {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: 44px;
+}
+
+.gzm-slotrow {
+  min-width: 0;
+}
+
+.gzm-slotrow > div {
+  min-width: 0;
+}
+
+.gzm-slot {
+  min-width: 0;
+  padding: 0 3px;
+  white-space: nowrap;
+}
+
+.gzm-foot {
+  flex-wrap: wrap;
+}
+
+.gzm-time {
+  text-align: right;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .gz-hero header {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .gz-hero header nav {
+    gap: 12px 18px !important;
+  }
+
+  .gz-hero > div[style*="position: relative"] > section {
+    gap: 32px !important;
+    padding-top: 26px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] {
+    width: 100%;
+  }
+
+  .gz-hero section > div[style*="width: 330px"] {
+    width: min(300px, 100%) !important;
+  }
+
+  .gz-cmp {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+
+  #guarantee > div {
+    gap: 28px !important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Announcement bar */
+  body > div > a[data-open-form] > div {
+    gap: 5px 9px !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+  }
+
+  /* Hero header */
+  .gz-hero header {
+    padding: 16px 18px !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  .gz-hero header > a {
+    margin: 0 auto;
+  }
+
+  .gz-hero header nav {
+    width: 100%;
+    justify-content: center !important;
+    gap: 10px 16px !important;
+  }
+
+  .gz-hero header nav a {
+    font-size: 13px !important;
+  }
+
+  .gz-hero header nav a[data-open-form] {
+    padding: 10px 13px !important;
+  }
+
+  /* Hero content */
+  .gz-hero > div[style*="position: relative"] > section {
+    padding: 24px 18px 38px !important;
+    gap: 30px !important;
+  }
+
+  .gz-hero section > div[style*="flex: 999 1 500px"] {
+    width: 100%;
+    gap: 17px !important;
+  }
+
+  .gz-hero h1 {
+    font-size: clamp(2rem, 9vw, 3.2rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -1.2px !important;
+  }
+
+  .gz-hero section p {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+
+  .gz-hero section > div[style*="max-width: 660px"] {
+    width: 100%;
+  }
+
+  .gz-hero section > div[style*="max-width: 660px"] > div {
+    flex: 1 1 100% !important;
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .gz-hero section a[data-open-form] {
+    width: 100%;
+    min-height: 54px;
+    padding: 15px 18px !important;
+    font-size: 15px !important;
+    text-align: center;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] {
+    width: 100%;
+    gap: 18px !important;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="max-width: 240px"] {
+    width: 100%;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="max-width: 240px"] > div {
+    min-width: 0;
+    padding: 12px !important;
+  }
+
+  /* Hero proof strip */
+  .gz-hero [style*="border-top: 1px solid rgba(255,255,255,0.12)"] > div {
+    justify-content: center !important;
+    gap: 10px 18px !important;
+    padding: 16px 18px !important;
+    font-size: 12px !important;
+    text-align: center;
+  }
+
+  /* General section rhythm */
+  section[style*="padding: 88px 24px"],
+  section[style*="padding: 88px 24px;"] {
+    padding-top: 58px !important;
+    padding-bottom: 58px !important;
+  }
+
+  section[style*="padding: 72px 24px"] {
+    padding-top: 54px !important;
+    padding-bottom: 54px !important;
+  }
+
+  section[style*="padding: 64px 24px"] {
+    padding-top: 52px !important;
+    padding-bottom: 52px !important;
+  }
+
+  /* Section headings */
+  section h2 {
+    font-size: clamp(1.7rem, 7vw, 2.35rem) !important;
+    line-height: 1.13 !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  section h3 {
+    overflow-wrap: anywhere;
+  }
+
+  /* Cards */
+  section [style*="grid-template-columns: repeat(auto-fit"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  section [style*="grid-template-columns: repeat(auto-fit"] > div {
+    min-width: 0;
+  }
+
+  /* System timeline */
+  #system > div {
+    gap: 30px !important;
+  }
+
+  #system > div > div {
+    flex-basis: 100%;
+  }
+
+  #system > div > div[style*="flex: 999 1 560px"] > div {
+    gap: 12px !important;
+  }
+
+  #system > div > div[style*="flex: 999 1 560px"] > div > div:last-child {
+    flex: 1 1 100% !important;
+    max-width: 100%;
+  }
+
+  /* Comparison: keep table readable with horizontal swipe */
+  .gz-cmp > div {
+    gap: 20px !important;
+  }
+
+  .gz-cmp > div > div[style*="overflow-x: auto"] {
+    margin-right: -2px;
+    padding-bottom: 10px;
+  }
+
+  .gz-cmp > div > div[style*="overflow-x: auto"] > div {
+    min-width: 640px !important;
+  }
+
+  /* Guarantee card */
+  #guarantee > div {
+    padding: 26px 20px !important;
+    border-radius: 22px !important;
+    gap: 24px !important;
+  }
+
+  #guarantee > div > div {
+    flex-basis: 100%;
+  }
+
+  /* Pricing cards */
+  #pricing > div > div {
+    gap: 18px !important;
+  }
+
+  #pricing > div > div > div {
+    flex: 1 1 100% !important;
+    width: 100%;
+    padding: 24px 20px !important;
+    border-radius: 20px !important;
+  }
+
+  #pricing [style*="font-size: 58px"] {
+    font-size: clamp(42px, 12vw, 54px) !important;
+  }
+
+  #pricing a[data-open-form] {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  /* FAQ */
+  .gz-faq summary {
+    padding: 16px !important;
+    gap: 12px !important;
+    font-size: 15px !important;
+    line-height: 1.45;
+  }
+
+  .gz-faq-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gz-faq p {
+    padding: 0 16px 17px !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Bottom form CTA */
+  #form > div {
+    gap: 28px !important;
+  }
+
+  #form > div > div {
+    flex: 1 1 100% !important;
+  }
+
+  #form > div > div:last-child {
+    padding: 24px 18px !important;
+    border-radius: 20px !important;
+  }
+
+  #form a[data-open-form] {
+    min-height: 50px;
+    font-size: 14px !important;
+    padding: 12px 14px !important;
+  }
+
+  /* Footer */
+  footer {
+    padding: 34px 18px 24px !important;
+  }
+
+  footer > div > div:first-child {
+    flex-direction: column;
+    gap: 26px !important;
+  }
+
+  footer nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 24px !important;
+  }
+
+  footer > div > div:last-child {
+    flex-direction: column;
+    gap: 14px !important;
+  }
+
+  /* WhatsApp floating button */
+  body > div > a[aria-label="Chat with us on WhatsApp"] {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  /* Modal */
+  .gzm {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .gzm-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    max-height: calc(100vh - 16px);
+    border-radius: 20px;
+  }
+
+  .gzm-head {
+    padding: 16px 18px !important;
+    gap: 10px !important;
+  }
+
+  .gzm-title {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  .gzm-sub {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.4;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .gzm-plan {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  .gzm-body {
+    padding: 18px !important;
+    gap: 13px !important;
+  }
+
+  .gzm-body section {
+    gap: 12px !important;
+  }
+
+  .gzm-body h3 {
+    font-size: 17px !important;
+    line-height: 1.35;
+  }
+
+  .gzm-note {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .gzm-field {
+    font-size: 13px;
+  }
+
+  .gzm-field input {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .gzm-primary {
+    width: 100%;
+    min-height: 52px;
+    height: auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .gzm-opt {
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .gzm-price {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+  .gzm-price div {
+    gap: 8px;
+  }
+
+  .gzm-price strong {
+    font-size: 13px;
+  }
+
+  .gzm-split {
+    gap: 8px;
+  }
+
+  .gzm-split > div {
+    flex: 1 1 120px;
+    padding: 12px;
+  }
+
+  .gzm-split b {
+    font-size: 23px;
+  }
+
+  .gzm-month {
+    font-size: 15px;
+  }
+
+  .gzm-cal {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .gzm-day {
+    max-height: 40px;
+    font-size: 12px;
+  }
+
+  .gzm-slotrow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .gzm-slotrow b {
+    width: auto;
+    font-size: 12px;
+  }
+
+  .gzm-slotrow > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .gzm-slot {
+    min-height: 38px;
+    height: auto;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .gzm-hint {
+    font-size: 12px;
+    padding: 11px;
+  }
+
+  .gzm-foot {
+    gap: 10px;
+  }
+
+  .gzm-time {
+    margin-left: auto !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  .gz-hero header nav {
+    gap: 9px 12px !important;
+  }
+
+  .gz-hero header nav a {
+    font-size: 12px !important;
+  }
+
+  .gz-hero header nav a[data-open-form] {
+    padding: 9px 11px !important;
+    font-size: 12px !important;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="max-width: 240px"] {
+    grid-template-columns: 1fr;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="width: 330px"] {
+    width: min(285px, 100%) !important;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="font-family: 'Caveat'"] {
+    font-size: 25px !important;
+  }
+
+  footer nav {
+    justify-content: flex-start;
+  }
+
+  .gzm {
+    padding: 5px;
+  }
+
+  .gzm-dialog {
+    max-height: calc(100dvh - 10px);
+    max-height: calc(100vh - 10px);
+    border-radius: 17px;
+  }
+
+  .gzm-head {
+    padding: 14px 15px !important;
+  }
+
+  .gzm-body {
+    padding: 15px !important;
+  }
+
+  .gzm-cal {
+    gap: 3px;
+  }
+
+  .gzm-day {
+    max-height: 36px;
+    font-size: 11px;
+  }
+
+  .gzm-slotrow > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gzm-foot {
+    align-items: center;
+  }
+}
+
+/* ---------- Very narrow screens ---------- */
+@media (max-width: 350px) {
+  .gz-hero section > div[style*="max-width: 660px"] > div {
+    flex-direction: column;
+  }
+
+  .gz-hero section > div[style*="flex: 1 1 480px"] > div[style*="width: 330px"] {
+    width: 100% !important;
+  }
+
+  .gzm-step {
+    font-size: 11px;
+  }
+
+  .gzm-title {
+    font-size: 17px;
+  }
+
+  .gzm-slotrow > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   GROWZI TECH — MOBILE LAYOUT FIX (追加 OVERRIDES)
+   Append after the existing rules. Desktop remains unchanged.
+   ========================================================= */
+
+/* The page's main wrapper must always follow the viewport. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+body > div:first-child {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+body > div:first-child,
+body > div:first-child * {
+  min-width: 0;
+}
+body > div:first-child img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Avoid fixed-width children creating a horizontal page. */
+body > div:first-child > * {
+  max-width: 100%;
+}
+body > div:first-child section,
+body > div:first-child header,
+body > div:first-child footer {
+  max-width: 100%;
+}
+
+/* Make embedded wide comparison content scroll inside its own area. */
+.gz-cmp {
+  max-width: 100%;
+  overflow: hidden;
+}
+.gz-cmp [style*="min-width: 640px"] {
+  width: 100%;
+  max-width: none;
+}
+
+/* Keep all form controls usable on touch screens. */
+button, input, select, textarea {
+  max-width: 100%;
+  font-size: 16px;
+}
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 760px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+
+  body > div:first-child {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip;
+  }
+
+  /* Announcement bar */
+  body > div:first-child > a[data-open-form] {
+    display: block;
+    width: 100%;
+  }
+  body > div:first-child > a[data-open-form] > div {
+    width: 100%;
+    padding: 10px 12px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Header: logo on its own row, links wrap beneath it. */
+  .gz-hero header {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 16px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+  }
+  .gz-hero header > a {
+    display: inline-flex;
+    max-width: 100%;
+  }
+  .gz-hero header nav {
+    width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: center !important;
+    gap: 8px 14px !important;
+  }
+  .gz-hero header nav a {
+    font-size: 12px !important;
+    white-space: normal;
+    text-align: center;
+  }
+  .gz-hero header nav a[data-open-form] {
+    padding: 9px 12px !important;
+  }
+
+  /* Hero columns stack vertically and fill the available width. */
+  .gz-hero > div[style*="position: relative"] > section {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 16px 36px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 30px !important;
+  }
+  .gz-hero > div[style*="position: relative"] > section > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+  .gz-hero h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(30px, 8.5vw, 42px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -1.1px !important;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .gz-hero section p {
+    max-width: 100% !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    overflow-wrap: break-word;
+  }
+  .gz-hero section > div[style*="max-width: 660px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .gz-hero section > div[style*="max-width: 660px"] > div {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    padding: 14px !important;
+  }
+  .gz-hero section a[data-open-form] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 52px;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+  }
+  .gz-hero section > div[style*="width: 330px"] {
+    width: min(290px, 100%) !important;
+    max-width: 100% !important;
+    margin-inline: auto;
+  }
+  .gz-hero section > div[style*="max-width: 240px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .gz-hero section > div[style*="max-width: 240px"] > div {
+    min-width: 0;
+    padding: 12px !important;
+  }
+  .gz-hero [style*="border-top: 1px solid rgba(255,255,255,0.12)"] > div {
+    width: 100%;
+    padding: 14px 16px !important;
+    justify-content: center !important;
+    gap: 10px 16px !important;
+    font-size: 12px !important;
+    text-align: center;
+  }
+
+  /* Sections: consistent mobile gutters and vertical rhythm. */
+  body > div:first-child section {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  body > div:first-child section > div {
+    max-width: 100%;
+  }
+  section[style*="padding: 88px 24px"] {
+    padding-top: 54px !important;
+    padding-bottom: 54px !important;
+  }
+  section[style*="padding: 64px 24px"] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  section h2 {
+    font-size: clamp(26px, 7vw, 34px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.7px !important;
+  }
+  section h3 {
+    overflow-wrap: break-word;
+  }
+  section [style*="grid-template-columns: repeat(auto-fit"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  section [style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* System and guarantee sections */
+  #system > div,
+  #guarantee > div,
+  #pricing > div,
+  #form > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 24px !important;
+  }
+  #system > div > div,
+  #guarantee > div > div,
+  #pricing > div > div,
+  #form > div > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  #guarantee > div {
+    padding: 24px 18px !important;
+    border-radius: 20px !important;
+  }
+
+  /* Comparison table: scroll horizontally instead of clipping page. */
+  .gz-cmp {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  .gz-cmp > div {
+    width: 100%;
+    max-width: 100%;
+  }
+  .gz-cmp > div > div[style*="overflow-x: auto"] {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gz-cmp > div > div[style*="overflow-x: auto"] > div,
+  .gz-cmp [style*="min-width: 640px"] {
+    width: max-content !important;
+    min-width: 640px !important;
+    max-width: none !important;
+  }
+
+  /* Pricing cards */
+  #pricing > div > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  #pricing > div > div > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    padding: 22px 18px !important;
+  }
+  #pricing a[data-open-form],
+  #form a[data-open-form] {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* FAQ */
+  .gz-faq {
+    width: 100%;
+  }
+  .gz-faq summary {
+    padding: 15px !important;
+    gap: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.45;
+  }
+  .gz-faq p {
+    padding: 0 15px 16px !important;
+    font-size: 14px !important;
+  }
+
+  /* Footer */
+  footer {
+    padding: 34px 16px 24px !important;
+  }
+  footer > div {
+    width: 100%;
+    max-width: 100%;
+  }
+  footer > div > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+  footer nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 18px 28px !important;
+  }
+
+  /* Modal: keep every step and calendar inside the screen. */
+  .gzm {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .gzm-dialog {
+    width: 100% !important;
+    max-width: 560px;
+    max-height: calc(100dvh - 12px) !important;
+    margin: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 18px !important;
+  }
+  .gzm-head {
+    padding: 14px 15px !important;
+  }
+  .gzm-body {
+    width: 100%;
+    padding: 16px !important;
+  }
+  .gzm-body section {
+    width: 100%;
+    min-width: 0;
+  }
+  .gzm-body h3 {
+    font-size: 17px !important;
+    line-height: 1.35;
+  }
+  .gzm-field,
+  .gzm-field input {
+    width: 100% !important;
+    min-width: 0;
+  }
+  .gzm-primary {
+    width: 100% !important;
+    min-height: 50px;
+    white-space: normal;
+  }
+  .gzm-opts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .gzm-opt {
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    text-align: left;
+  }
+  .gzm-price > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .gzm-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gzm-cal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100%;
+  }
+  .gzm-day {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    height: auto;
+    padding: 0;
+  }
+  .gzm-slotrow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .gzm-slotrow > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+  }
+  .gzm-slot {
+    min-width: 0;
+    padding: 7px 3px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  .gz-hero header nav {
+    gap: 8px 11px !important;
+  }
+  .gz-hero header nav a {
+    font-size: 11px !important;
+  }
+  .gz-hero section > div[style*="max-width: 240px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .gz-hero h1 {
+    font-size: clamp(29px, 9vw, 36px) !important;
+  }
+  .gzm-dialog {
+    border-radius: 15px !important;
+  }
+  .gzm-body {
+    padding: 13px !important;
+  }
+  .gzm-slotrow > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 761px) {
+  /* No desktop layout changes. */
+}
